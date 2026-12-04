@@ -9,13 +9,19 @@ Install it for them like this. No administrator rights are needed; do not run it
 ## 1. Install (PowerShell)
 
 ```powershell
+$ProgressPreference = "SilentlyContinue"
 $setup = "$env:TEMP\NavisMcp-Setup.exe"
 Invoke-WebRequest "https://github.com/SHMH-MCPs/navis-mcp-releases/releases/latest/download/NavisMcp-Setup.exe" -OutFile $setup
-(Start-Process $setup -ArgumentList "/quiet /followup" -Wait -PassThru).ExitCode   # 0 = installed
-Start-Process "$env:APPDATA\MCPs\NavisMcp\bin\navis-mcp.exe" -ArgumentList "--login --gui"   # the person signs in once (Microsoft, Google or GitHub)
+$p = Start-Process $setup -ArgumentList "/quiet /followup" -NoNewWindow -PassThru -RedirectStandardOutput "$env:TEMP\NavisMcp-Setup.out.txt"
+$null = $p.Handle; $p.WaitForExit(); "Exit code: $($p.ExitCode)"   # 0 = installed
+Get-Content "$env:TEMP\NavisMcp-Setup.out.txt" -Tail 30   # what setup did
+
+# Only if setup said this PC is not signed in: the person signs in once (Microsoft, Google or GitHub)
+Start-Process "$env:APPDATA\MCPs\NavisMcp\bin\navis-mcp.exe" -ArgumentList "--login --gui"
 ```
 
 - The download is the official setup from GitHub (https://github.com/SHMH-MCPs/navis-mcp-releases/releases/latest/download/NavisMcp-Setup.exe); it verifies what it downloads against the release's SHA256SUMS.txt.
+- Run the lines as they are: setup leaves helper programs running, so `Start-Process -Wait` would never return.
 - Exit code 0: installed. Anything else: show the person the output and stop.
 - Setup connects the AI assistants it finds on this PC (Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI, Codex) to Navisworks MCP.
 - Navisworks loads the plug-in at its next start: restart Navisworks if it is open.
@@ -23,8 +29,9 @@ Start-Process "$env:APPDATA\MCPs\NavisMcp\bin\navis-mcp.exe" -ArgumentList "--lo
 
 ## 2. Sign in
 
-The last command opens a sign-in window: the person signs in once with Microsoft, Google or GitHub. Until then the tools
-answer that the PC is not signed in. Do not type credentials for them.
+If setup says the PC is already signed in, skip this. Otherwise the sign-in command opens a window: the person signs in
+once with Microsoft, Google or GitHub. Until then the tools answer that the PC is not signed in. Do not type credentials
+for them.
 
 ## 3. Restart
 
