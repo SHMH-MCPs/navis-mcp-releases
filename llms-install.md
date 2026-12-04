@@ -26,7 +26,7 @@ Start-Process "$env:APPDATA\MCPs\NavisMcp\bin\navis-mcp.exe" -ArgumentList "--lo
 - The download is the official setup from GitHub (https://github.com/SHMH-MCPs/navis-mcp-releases/releases/latest/download/NavisMcp-Setup.exe); it verifies what it downloads against the release's SHA256SUMS.txt.
 - Run the lines as they are: setup leaves helper programs running, so `Start-Process -Wait` would never return.
 - Exit code 0: installed. Anything else: show the person the output and stop.
-- Setup connects the AI assistants it finds on this PC (Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI, Codex) to Navisworks MCP.
+- Setup connects the AI assistants it finds on this PC (Claude Code, Claude Desktop, Cline, Cursor, VS Code, Windsurf, Gemini CLI, Codex) to Navisworks MCP.
 - Navisworks loads the plug-in at its next start: restart Navisworks if it is open.
 - ChatGPT and claude.ai: the person switches Cloud AI access on in Navisworks (AI Tools › MCP Server › Switch cloud AI access on).
 
